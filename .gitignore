@@ -1,2 +1,11 @@
 .DS_Store
 Thumbs.db
+
+# Editor swap files, local notes, linked node_modules
+*.kate-swp
+*.swp
+*~
+CLAUDE.md
+FUTURE.md
+.claude/
+node_modules
