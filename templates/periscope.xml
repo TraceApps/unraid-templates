@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>Periscope</Name>
+  <Repository>ghcr.io/traceapps/periscope-server:1.0.0-preview.1</Repository>
+  <Registry>https://github.com/orgs/TraceApps/packages/container/package/periscope-server</Registry>
+  <Network>bridge</Network>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Beta>true</Beta>
+  <Support>https://github.com/TraceApps/periscope/discussions</Support>
+  <Project>https://github.com/TraceApps/periscope</Project>
+  <Overview>Periscope Server is your own remote access platform, an alternative to TeamViewer, AnyDesk and RustDesk that runs on your hardware. Install Periscope Agent on a Linux or Windows computer and connect to its desktop from anywhere with the Periscope app (Android, Linux, Windows) or any browser, straight to the computer where the network allows and through the server's own relay where it doesn't. Sessions with an agent are encrypted end to end. The web console has accounts with roles, two-step verification, single sign-on, install links for adding computers, share links, an activity log, recordings and backups. Free for any use, with no limit on computers, people or sessions, and no telemetry.
+
+This is a public preview: everything planned for 1.0 is built, but parts of it have only run in test setups. The image is x86_64 only.
+
+Before the first start, set Public URL to the HTTPS address people will open (through a Cloudflare Tunnel or a reverse proxy that passes WebSockets on), and set Relay Address to your home's address and the forwarded UDP port, or leave it off. Do not put a login page (Authelia, Authentik forward auth, Cloudflare Access) in front of it: the agents and the app cannot get past one.
+
+After the first start, open the container's log (click its icon, then Logs): it shows a setup link and a setup code. Open the link, or open the WebUI and enter the code, and make your admin account. Setup guide: https://traceapps.github.io/periscope/start-here/</Overview>
+  <Description>Your own remote access platform, an alternative to TeamViewer, AnyDesk and RustDesk: reach your Linux and Windows computers from the Periscope app or any browser, through a server you run. Public preview.</Description>
+  <Category>Network:Management Tools:Utilities</Category>
+  <WebUI>http://[IP]:[PORT:28740]/</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/TraceApps/unraid-templates/main/templates/periscope.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/TraceApps/unraid-templates/main/icons/periscope.png</Icon>
+  <ExtraSearchTerms>remote desktop remote access remote support teamviewer anydesk rustdesk rdp vnc ssh</ExtraSearchTerms>
+  <DonateText>Support TraceApps on Ko-fi</DonateText>
+  <DonateLink>https://ko-fi.com/traceapps</DonateLink>
+  <License>AGPL-3.0</License>
+  <Config Name="Web Port" Target="28740" Default="28740" Mode="tcp" Description="Port for the web console, the app and the agents. Point your tunnel or reverse proxy at it. If you change it, change Relay Port to the same number and set the Port variable under advanced settings to match." Type="Port" Display="always" Required="true" Mask="false">28740</Config>
+  <Config Name="Relay Port" Target="28740" Default="28740" Mode="udp" Description="UDP port for the relay, which carries sessions that cannot connect directly. Forward this port on your router to the Unraid server. It never goes through a reverse proxy or tunnel." Type="Port" Display="always" Required="true" Mask="false">28740</Config>
+  <Config Name="Data" Target="/data" Default="/mnt/user/appdata/periscope" Mode="rw" Description="Folder for the database, recordings and backups. Back up this folder." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/periscope</Config>
+  <Config Name="Public URL" Target="PERISCOPE_PUBLIC_URL" Default="" Mode="" Description="Required. The address people open, for example https://periscope.example.com. Install links, share links and emails use it." Type="Variable" Display="always" Required="true" Mask="false"></Config>
+  <Config Name="Relay Address" Target="PERISCOPE_RELAY_ADDRESS" Default="off" Mode="" Description="How the relay is reached from outside: your home's address (a dynamic DNS name is best) and the forwarded UDP port, for example yourname.example.net:28740. off: no relay from outside, so connections work wherever the two ends can reach each other directly. The relay is still offered on the server's own network." Type="Variable" Display="always" Required="true" Mask="false">off</Config>
+  <Config Name="Time Zone" Target="TZ" Default="" Mode="" Description="Optional. The server's time zone, for example Europe/Berlin. Scheduled backups run at their time there. Empty: UTC." Type="Variable" Display="always" Required="false" Mask="false"></Config>
+  <Config Name="PUID" Target="PUID" Default="99" Mode="" Description="User the server runs as and that owns the data folder. 99 is Unraid's nobody." Type="Variable" Display="advanced" Required="false" Mask="false">99</Config>
+  <Config Name="PGID" Target="PGID" Default="100" Mode="" Description="Group the server runs as and that owns the data folder. 100 is Unraid's users." Type="Variable" Display="advanced" Required="false" Mask="false">100</Config>
+  <Config Name="Trusted Proxies" Target="PERISCOPE_TRUSTED_PROXIES" Default="" Mode="" Description="Optional. How many reverse proxies stand in front of the server. Empty suits one proxy or a tunnel; 2 for a tunnel in front of a proxy; 0 when nothing is in front." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Web Terminal" Target="PERISCOPE_WEB_TERMINAL" Default="" Mode="" Description="Optional. on or off: SSH terminals in the web console. Empty: off, and an admin can change it in Server." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Port" Target="PERISCOPE_PORT" Default="28740" Mode="" Description="Port the server listens on inside the container. Leave as is unless you changed the container side of Web Port and Relay Port." Type="Variable" Display="advanced-hide" Required="false" Mask="false">28740</Config>
+</Container>
