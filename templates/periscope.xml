@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <Container version="2">
   <Name>Periscope</Name>
-  <Repository>ghcr.io/traceapps/periscope-server:1.0.0-preview.1</Repository>
+  <Repository>ghcr.io/traceapps/periscope-server:1.0.0-preview.2</Repository>
   <Registry>https://github.com/orgs/TraceApps/packages/container/package/periscope-server</Registry>
   <Network>bridge</Network>
   <Shell>sh</Shell>
